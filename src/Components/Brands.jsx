@@ -1,11 +1,21 @@
+import { Link } from "react-router-dom";
 
+const Brands = ({ category }) => {
+    const {_id,name,image} = category;
+  return (
+    <div className="flex items-center justify-center">
+   <div className="card card-compact w-96 bg-base-100 shadow-xl">
+  <figure><img src={image}  className="w-[150px] mt-5 h-[150px] rounded-lg"/></figure>
+  <div className=" flex flex-col md:flex-row  justify-center items-center py-5 gap-5 md:gap-1 lg:gap-5">
+  <div>
+    <h4 className="text-3xl text-[#00A4EF] font-semibold">{name}</h4>
+  </div>
+  <div><Link to={`/categories/${name}`}><button className="btn btn-primary">Show Details</button></Link></div>
 
-const Brands = () => {
-    return (
-        <div>
-            
-        </div>
-    );
+  </div>
+</div>
+    </div>
+  );
 };
 
 export default Brands;
