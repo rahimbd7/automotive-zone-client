@@ -1,27 +1,31 @@
-.menu_active{
-    /* border-bottom: 2px solid red;
+/* color:green; */
+.menu_active {
+  /* border-bottom: 2px solid red;
     background: red;
     color: red; */
-    /* background-color: aqua; */
-    border-bottom: 2px solid #00A4EF;
-    border-radius: 0;
+  /* background-color: aqua; */
+  border-bottom: 2px solid #00a4ef;
+  border-radius: 0;
+  background-color: transparent;
+  color:#00a4ef;
+  /* color: red; */
+}
+ul li{
+    /* color:red; */
+}
+ul li a:link {
     background-color: transparent;
+    border-radius: 0;
 }
-
-
-ul li a:link{
-background-color: transparent;
-border-radius: 0;
-}
-ul li:hover{
+ul li:hover {
     background-color: #ffffff;
     border-radius: 0;
 }
-ul li a:active{
+ul li a:active {
     background-color: transparent;
     border-radius: 0;
 }
-ul li a:visited{
-background-color: transparent;
-    border-radius: 0;
+ul li a:visited {
+  background-color: transparent;
+  border-radius: 0;
 }

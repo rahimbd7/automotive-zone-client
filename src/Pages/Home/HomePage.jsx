@@ -1,13 +1,10 @@
+import Slider from "../../Components/Slider";
 
 
 const HomePage = () => {
     return (
         <div>
-            <header>
-                <nav>
-                    
-                </nav>
-            </header>
+          <Slider></Slider>
         </div>
     );
 };
