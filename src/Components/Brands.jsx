@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { PropTypes } from 'prop-types';
 
 const Brands = ({ category }) => {
     const {_id,name,image} = category;
@@ -8,7 +9,7 @@ const Brands = ({ category }) => {
   <figure><img src={image}  className="w-[150px] mt-5 h-[150px] rounded-lg"/></figure>
   <div className=" flex flex-col md:flex-row  justify-center items-center py-5 gap-5 md:gap-1 lg:gap-5">
   <div>
-    <h4 className="text-3xl text-[#00A4EF] font-semibold">{name}</h4>
+    <h4 className="text-xl lg:text-3xl text-[#00A4EF] font-semibold">{name}</h4>
   </div>
   <div><Link to={`/categories/${name}`}><button className="btn btn-primary">Show Details</button></Link></div>
 
@@ -17,5 +18,9 @@ const Brands = ({ category }) => {
     </div>
   );
 };
+
+Brands.propTypes= {
+    category: PropTypes.object.isRequired
+}
 
 export default Brands;
