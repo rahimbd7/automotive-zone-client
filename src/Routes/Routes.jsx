@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../MainLayout/MainLayout";
 import HomePage from "../Pages/Home/HomePage";
 import CategoryDetails from "../Components/CategoryDetails";
+import AddProductPage from "../Pages/Products/AddProductPage";
 
 
 
@@ -17,6 +18,10 @@ const routers = createBrowserRouter([
             {
                 path:"/categories/:name",
                 element:<CategoryDetails></CategoryDetails>
+            },
+            {
+                path:'/addProducts',
+                element:<AddProductPage></AddProductPage>
             }
         
         ]
