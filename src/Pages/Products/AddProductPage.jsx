@@ -1,5 +1,5 @@
 import axios from "axios";
-import { object } from "prop-types";
+import Swal from "sweetalert2";
 import { useEffect, useState } from "react";
 
 const AddProductPage = () => {
@@ -49,6 +49,16 @@ const AddProductPage = () => {
             }
         })
         const data = await result.data;
+
+        if(data.acknowledged){
+            Swal.fire({
+                position: "middle",
+                icon: "success",
+                title: "Product has successfully added!",
+                showConfirmButton: false,
+                timer: 1500
+              });
+        }
         console.log(data);
         // console.log(e.target.value)
     } catch (error) {

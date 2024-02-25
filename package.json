@@ -14,8 +14,11 @@
     "firebase": "^10.7.2",
     "prop-types": "^15.8.1",
     "react": "^18.2.0",
+    "react-awesome-stars-rating": "^0.16.1",
     "react-dom": "^18.2.0",
-    "react-router-dom": "^6.21.3"
+    "react-fast-marquee": "^1.6.4",
+    "react-router-dom": "^6.21.3",
+    "sweetalert2": "^11.10.5"
   },
   "devDependencies": {
     "@types/react": "^18.2.43",

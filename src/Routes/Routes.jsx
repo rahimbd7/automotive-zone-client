@@ -3,6 +3,7 @@ import MainLayout from "../MainLayout/MainLayout";
 import HomePage from "../Pages/Home/HomePage";
 import CategoryDetails from "../Components/CategoryDetails";
 import AddProductPage from "../Pages/Products/AddProductPage";
+import ProductDetailsPage from "../Pages/Products/ProductDetailsPage";
 
 
 
@@ -17,11 +18,16 @@ const routers = createBrowserRouter([
             },
             {
                 path:"/categories/:name",
-                element:<CategoryDetails></CategoryDetails>
+                element:<CategoryDetails></CategoryDetails>,
             },
             {
                 path:'/addProducts',
                 element:<AddProductPage></AddProductPage>
+            },
+            {
+                path:'/products/details/:id',
+                element:<ProductDetailsPage></ProductDetailsPage>,
+                loader:({params})=>fetch(`http://localhost:3000/products/details/${params.id}`)
             }
         
         ]
