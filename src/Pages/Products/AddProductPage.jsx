@@ -28,6 +28,7 @@ const AddProductPage = () => {
     const price = form.get("product_price");
     const rating = form.get("product_rating");
     const image = form.get("product_image");
+    const description = form.get("product_desc");
     const brand = form.get("brand");
 
     const products = {
@@ -36,9 +37,11 @@ const AddProductPage = () => {
       brand,
       rating,
       image,
+      description
     };
 
     console.log(products);
+    
     // Insert the data to database through api end point
 
 
@@ -73,10 +76,11 @@ const AddProductPage = () => {
   return (
     <div className="w-full py-[10%] flex justify-center bg-slider-3 bg-cover  ">
       <div className=" md:w-2/3 lg:w-1/3 bg-[#00A4EF] rounded-lg  opacity-80 p-5 flex justify-center">
-        <div className="text-white">
-          <form onSubmit={addProduct} className="space-y-6">
-            <div className="flex justify-between">
-              <label htmlFor=" product_name">Product Name</label>
+        <div className="text-white  py-5">
+          <form onSubmit={addProduct} className="space-y-6 w-96">
+          
+            <div className="flex justify-between ">
+              <label className="text-lg md:text-xl font-semibold" htmlFor=" product_name">Product Name</label>
               <input
                 type="text"
                 placeholder="Product Name"
@@ -87,7 +91,7 @@ const AddProductPage = () => {
             </div>
 
             <div className="flex justify-between">
-              <label htmlFor="product_name" className="pr-2">
+              <label className="text-lg md:text-xl font-semibold pr-2" htmlFor="product_price" >
                 Product Price{" "}
               </label>
               <input
@@ -100,14 +104,14 @@ const AddProductPage = () => {
             </div>
 
             <div className="flex">
-              <label htmlFor="product_name" className="pr-5">
-                Select the Brand
+              <label className="text-lg md:text-xl font-semibold pr-2" htmlFor="product_name" >
+                Select  Brand
               </label>
               <select
                 name="brand"
                 id="brand"
                 required
-                className="w-80 text-center outline-none border-b-2 rounded-sm"
+                className="w-full text-center outline-none border-b-2 rounded-sm"
               >
                 <option value="">Brands</option>
                 {/* Brands are fetched dynamically */}
@@ -120,7 +124,7 @@ const AddProductPage = () => {
             </div>
 
             <div className="flex justify-between">
-              <label htmlFor=" product_name">Product Rating</label>
+              <label className="text-lg md:text-xl font-semibold" htmlFor=" product_name">Product Rating</label>
               <input
                 type="number"
                 min={1} max={5}
@@ -132,7 +136,7 @@ const AddProductPage = () => {
             </div>
 
             <div className="flex justify-between">
-              <label htmlFor=" product_name">Product Image </label>
+              <label className="text-lg md:text-xl font-semibold"  htmlFor=" product_name">Product Image </label>
               <input
                 type="text"
                 placeholder="Ex: https://your_image.png/jpg/jpeg"
@@ -142,11 +146,17 @@ const AddProductPage = () => {
               />
             </div>
 
+            <div className="flex  flex-col gap-3">
+              <label htmlFor=" product_desc">Product Description </label>
+              <textarea name="product_desc" id="" cols="35" rows="10"
+              className=" w-full outline-none border-b-2 rounded-sm"
+              required placeholder="PRODUCT DESCRIPTION IS HERE ..."></textarea>
+            </div>
+
             <div className="pt-5">
               <button
                 type="submit"
-                className="btn w-full bg-[#00A4EF] text-white"
-              >
+                className="btn w-full bg-[#00A4EF] text-white border-white border-2 text-lg font-semibold"              >
                 Add Product
               </button>
             </div>

@@ -4,6 +4,7 @@ import HomePage from "../Pages/Home/HomePage";
 import CategoryDetails from "../Components/CategoryDetails";
 import AddProductPage from "../Pages/Products/AddProductPage";
 import ProductDetailsPage from "../Pages/Products/ProductDetailsPage";
+import ProductUpdatePage from "../Pages/Products/ProductUpdatePage";
 
 
 
@@ -27,6 +28,11 @@ const routers = createBrowserRouter([
             {
                 path:'/products/details/:id',
                 element:<ProductDetailsPage></ProductDetailsPage>,
+                loader:({params})=>fetch(`http://localhost:3000/products/details/${params.id}`)
+            },
+            {
+                path:'/products/update/:id',
+                element:<ProductUpdatePage></ProductUpdatePage>,
                 loader:({params})=>fetch(`http://localhost:3000/products/details/${params.id}`)
             }
         
