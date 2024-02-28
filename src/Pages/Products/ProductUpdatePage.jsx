@@ -1,7 +1,7 @@
 import axios from "axios";
 import Swal from "sweetalert2";
 import { useEffect, useState } from "react";
-import { useLoaderData, useParams } from "react-router-dom";
+import { useLoaderData,  } from "react-router-dom";
 
 const ProductUpdatePage = () => {
 const data = useLoaderData();

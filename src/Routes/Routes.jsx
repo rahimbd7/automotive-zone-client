@@ -5,6 +5,8 @@ import CategoryDetails from "../Components/CategoryDetails";
 import AddProductPage from "../Pages/Products/AddProductPage";
 import ProductDetailsPage from "../Pages/Products/ProductDetailsPage";
 import ProductUpdatePage from "../Pages/Products/ProductUpdatePage";
+import RegisterPage from "../Pages/Register/RegisterPage";
+import LoginPage from "../Pages/Login/LoginPage";
 
 
 
@@ -16,6 +18,14 @@ const routers = createBrowserRouter([
             {
                 path:"/",
                 element:<HomePage></HomePage>
+            },
+            {
+                path:'/register',
+                element:<RegisterPage></RegisterPage>
+            },
+            {
+                path:'/login',
+                element:<LoginPage></LoginPage>
             },
             {
                 path:"/categories/:name",
