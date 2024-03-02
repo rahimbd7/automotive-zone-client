@@ -7,6 +7,7 @@ import ProductDetailsPage from "../Pages/Products/ProductDetailsPage";
 import ProductUpdatePage from "../Pages/Products/ProductUpdatePage";
 import RegisterPage from "../Pages/Register/RegisterPage";
 import LoginPage from "../Pages/Login/LoginPage";
+import PrivateRoute from "../PrivateRoute/PrivateRoute";
 
 
 
@@ -33,16 +34,16 @@ const routers = createBrowserRouter([
             },
             {
                 path:'/addProducts',
-                element:<AddProductPage></AddProductPage>
+                element:(<PrivateRoute><AddProductPage></AddProductPage></PrivateRoute>)
             },
             {
                 path:'/products/details/:id',
-                element:<ProductDetailsPage></ProductDetailsPage>,
+                element:<PrivateRoute><ProductDetailsPage></ProductDetailsPage></PrivateRoute>,
                 loader:({params})=>fetch(`http://localhost:3000/products/details/${params.id}`)
             },
             {
                 path:'/products/update/:id',
-                element:<ProductUpdatePage></ProductUpdatePage>,
+                element:<PrivateRoute><ProductUpdatePage></ProductUpdatePage></PrivateRoute>,
                 loader:({params})=>fetch(`http://localhost:3000/products/details/${params.id}`)
             }
         

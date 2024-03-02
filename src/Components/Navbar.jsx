@@ -1,8 +1,20 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
+import { useContext } from "react";
+import { AuthContext } from "./../AuthProvider/AuthProvider";
 
 const Navbar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useContext(AuthContext);
+  const handleLogout = () => {
+    logout()
+      .then(() => {
+        navigate("/");
+      })
+      .catch((err) => console.log(err));
+  };
+
   const menu_items = (
     <>
       <li>
@@ -15,17 +27,7 @@ const Navbar = () => {
           Home
         </NavLink>
       </li>{" "}
-      <li >
-        <NavLink
-          to="/allBrands"
-          className={({ isActive, isPending }) =>
-            isPending ? "pending" : isActive ? "menu_active" : ""
-          }
-        >
-          All Brands
-        </NavLink>
-      </li>
-      <li >
+      <li>
         <NavLink
           to="/register"
           className={({ isActive, isPending }) =>
@@ -35,7 +37,7 @@ const Navbar = () => {
           Register
         </NavLink>
       </li>
-      <li >
+      <li>
         <NavLink
           to="/login"
           className={({ isActive, isPending }) =>
@@ -44,31 +46,35 @@ const Navbar = () => {
         >
           Login
         </NavLink>
-      </li> 
-      <li >
-        <NavLink
-          to="/addProducts"
-          className={({ isActive, isPending }) =>
-            isPending ? "pending" : isActive ? "menu_active" : ""
-          }
-        >
-          Add Product
-        </NavLink>
       </li>
-      <li >
-        <NavLink
-          to="/myCart"
-          className={({ isActive, isPending }) =>
-            isPending ? "pending" : isActive ? "menu_active" : ""
-          }
-        >
-          My Cart
-        </NavLink>
+      <li>
+        {user && (
+          <NavLink
+            to="/addProducts"
+            className={({ isActive, isPending }) =>
+              isPending ? "pending" : isActive ? "menu_active" : ""
+            }
+          >
+            Add Product
+          </NavLink>
+        )}
+      </li>
+      <li>
+        {user && (
+          <NavLink
+            to="/myCart"
+            className={({ isActive, isPending }) =>
+              isPending ? "pending" : isActive ? "menu_active" : ""
+            }
+          >
+            My Cart
+          </NavLink>
+        )}
       </li>
     </>
   );
   return (
-    <div className={`navbar  ${location.pathname==='/' && 'absolute z-10'}`}>
+    <div className={`navbar  ${location.pathname === "/" && "absolute z-10"}`}>
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -97,10 +103,36 @@ const Navbar = () => {
         <a className="btn btn-ghost text-xl">daisyUI</a>
       </div>
       <div className="navbar-center hidden lg:flex">
-        <ul className=" text-gray-700 font-semibold menu menu-horizontal px-1">{menu_items}</ul>
+        <ul className=" text-gray-700 font-semibold menu menu-horizontal px-1">
+          {menu_items}
+        </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn">Button</a>
+      {user ? (
+          <>
+            <p className="text-[#00A4EF] text-md font-semibold uppercase pr-2">
+              {user?.displayName}
+            </p>
+            <div className="avatar w-[40px] h-[30px] md:w-[50px] md:h-[50px]">
+              <img src={user?.photoURL} alt="" className=" rounded-full" />
+            </div>
+
+            <a
+              onClick={handleLogout}
+              className="btn btn-sm bg-primary_bg outline-none border-none ml-2 rounded-sm text-white"
+            >
+              Logout
+            </a>
+          </>
+        ) : (
+          <>
+            <Link to="/login">
+              <button className="btn btn-sm bg-primary_bg outline-none border-none text-white">
+                Login
+              </button>
+            </Link>
+          </>
+        )}
       </div>
     </div>
   );

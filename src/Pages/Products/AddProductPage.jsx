@@ -1,8 +1,11 @@
 import axios from "axios";
 import Swal from "sweetalert2";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { AuthContext } from "../../AuthProvider/AuthProvider";
 
 const AddProductPage = () => {
+  const {loading} = useContext(AuthContext);
+  console.log(loading);
   const [categories, setCategories] = useState(null);
 
   //   For fetching the category data dynamically

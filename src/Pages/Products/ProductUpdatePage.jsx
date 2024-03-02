@@ -1,15 +1,24 @@
 import axios from "axios";
 import Swal from "sweetalert2";
-import { useEffect, useState } from "react";
-import { useLoaderData,  } from "react-router-dom";
+import { useContext, useEffect, useState } from "react";
+import { useLoaderData, useNavigate } from "react-router-dom";
+import { AuthContext } from "../../AuthProvider/AuthProvider";
 
 const ProductUpdatePage = () => {
-const data = useLoaderData();
-const {_id,brand,image,name,price,rating,description} = data || {};
+  const navigate = useNavigate();
 
-console.log(data);
+
+  // Receiving URL for go back to Category from product details view
+  const { backURL, setBackURL} = useContext(AuthContext);
+  setBackURL(backURL ?? '/');
+  console.log(backURL);
+
+
+  // Loading the data of specific product for update
+  const data = useLoaderData();
+  const { _id, brand, image, name, price, rating, description } = data || {};
+  // Setup specific product data to state
   const [categories, setCategories] = useState(null);
-
 
   //   For fetching the category data dynamically
   const getCategories = async () => {
@@ -25,12 +34,12 @@ console.log(data);
     getCategories();
   }, []);
 
-const brandOptions = categories?.filter((items)=>items?.name!== brand);
-console.log(brandOptions);
+  const brandOptions = categories?.filter((items) => items?.name !== brand);
+ 
 
   // console.log(categories)
 
-  const  updateProduct =  (e) => {
+  const updateProduct = (e) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const name = form.get("product_name");
@@ -46,11 +55,11 @@ console.log(brandOptions);
       brand,
       rating,
       image,
-      description
+      description,
     };
 
     console.log(products);
-    
+
     // update the data to database through api end point
 
     Swal.fire({
@@ -63,31 +72,36 @@ console.log(brandOptions);
       confirmButtonText: "Yes, Update it!",
     }).then(async (result) => {
       if (result.isConfirmed) {
-       try {
-        
-        const result = await axios.put(`http://localhost:3000/products/update/${_id}`,products,{
-          headers:{
-            'content-type':'application/json'
-          }
-        });
-        const data = result.data;
-            if (data.modifiedCount>0) {
-              Swal.fire({
-                title: "Updated!",
-                text: "Product info has been Updated.",
-                icon: "success",
-              });
+        try {
+          const result = await axios.put(
+            `http://localhost:3000/products/update/${_id}`,
+            products,
+            {
+              headers: {
+                "content-type": "application/json",
+              },
             }
-          }catch(err){
-            console.log(err);
+          );
+          const data = result.data;
+          if (data.modifiedCount > 0) {
+            Swal.fire({
+              title: "Updated!",
+              text: "Product info has been Updated.",
+              icon: "success",
+            });
+            setTimeout(()=>navigate(`${backURL}`),2000);
+          }else{
+            setTimeout(()=>navigate(`${backURL}`),1000);
           }
+        } catch (err) {
+          console.log(err);
+        }
 
-        console.log("deleted");
+        
         //
       }
     });
-
-  }
+  };
 
   return (
     <div className="w-full py-[10%] flex justify-center bg-slider-4 bg-cover  ">
@@ -95,10 +109,16 @@ console.log(brandOptions);
         <div className="text-white  py-5">
           <form onSubmit={updateProduct} className="space-y-6 w-96">
             <div className="flex justify-between ">
-              <label className="text-lg md:text-xl font-semibold" htmlFor=" product_name">Product Name</label>
+              <label
+                className="text-lg md:text-xl font-semibold"
+                htmlFor=" product_name"
+              >
+                Product Name
+              </label>
               <input
                 type="text"
-                placeholder="Product Name" defaultValue={name}
+                placeholder="Product Name"
+                defaultValue={name}
                 className="text-center w-full outline-none border-b-2 rounded-sm"
                 name="product_name"
                 required
@@ -106,12 +126,16 @@ console.log(brandOptions);
             </div>
 
             <div className="flex justify-between">
-              <label className="text-lg md:text-xl font-semibold pr-2" htmlFor="product_price" >
+              <label
+                className="text-lg md:text-xl font-semibold pr-2"
+                htmlFor="product_price"
+              >
                 Product Price{" "}
               </label>
               <input
-                type="text"
-                placeholder=" $Product Price" defaultValue={price}
+                type="number"
+                placeholder=" $Product Price"
+                defaultValue={price}
                 className="text-center w-full outline-none border-b-2 rounded-sm"
                 name="product_price"
                 required
@@ -119,8 +143,11 @@ console.log(brandOptions);
             </div>
 
             <div className="flex">
-              <label className="text-lg md:text-xl font-semibold pr-2" htmlFor="product_name" >
-                Select  Brand
+              <label
+                className="text-lg md:text-xl font-semibold pr-2"
+                htmlFor="product_name"
+              >
+                Select Brand
               </label>
               <select
                 name="brand"
@@ -128,29 +155,29 @@ console.log(brandOptions);
                 required
                 className="w-full text-center outline-none border-b-2 rounded-sm"
               >
-               
                 {/* Brands are fetched dynamically */}
-                
+
                 <option defaultValue={brand}>{brand}</option>
                 {brandOptions?.map((item) => (
                   <option key={item?._id} value={item?.name}>
                     {item?.name}
                   </option>
                 ))}
-
-
-
-
-
-
               </select>
             </div>
 
             <div className="flex justify-between">
-              <label className="text-lg md:text-xl font-semibold" htmlFor=" product_name">Product Rating</label>
+              <label
+                className="text-lg md:text-xl font-semibold"
+                htmlFor=" product_name"
+              >
+                Product Rating
+              </label>
               <input
-                type="number" defaultValue={rating}
-                min={1} max={5}
+                type="number"
+                defaultValue={rating}
+                min={1}
+                max={5}
                 placeholder="Product Rating out of 5"
                 className="text-center w-full outline-none border-b-2 rounded-sm"
                 name="product_rating"
@@ -159,9 +186,15 @@ console.log(brandOptions);
             </div>
 
             <div className="flex justify-between">
-              <label className="text-lg md:text-xl font-semibold"  htmlFor=" product_name">Product Image </label>
+              <label
+                className="text-lg md:text-xl font-semibold"
+                htmlFor=" product_name"
+              >
+                Product Image{" "}
+              </label>
               <input
-                type="text" defaultValue={image}
+                type="text"
+                defaultValue={image}
                 placeholder="Ex: https://your_image.png/jpg/jpeg"
                 className="text-center w-full outline-none border-b-2 rounded-sm"
                 name="product_image"
@@ -171,15 +204,23 @@ console.log(brandOptions);
 
             <div className="flex  flex-col gap-3">
               <label htmlFor=" product_desc">Product Description </label>
-              <textarea name="product_desc" id="" cols="35" rows="10" defaultValue={description}
-              className=" w-full outline-none border-b-2 rounded-sm"
-              required placeholder="PRODUCT DESCRIPTION IS HERE ..."></textarea>
+              <textarea
+                name="product_desc"
+                id=""
+                cols="35"
+                rows="10"
+                defaultValue={description}
+                className=" w-full outline-none border-b-2 rounded-sm"
+                required
+                placeholder="PRODUCT DESCRIPTION IS HERE ..."
+              ></textarea>
             </div>
 
             <div className="pt-5">
               <button
                 type="submit"
-                className="btn w-full bg-[#00A4EF] text-white border-white border-2 text-lg font-semibold"              >
+                className="btn w-full bg-[#00A4EF] text-white border-white border-2 text-lg font-semibold"
+              >
                 Update Product
               </button>
             </div>

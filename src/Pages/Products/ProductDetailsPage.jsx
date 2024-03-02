@@ -1,14 +1,30 @@
-import { useLoaderData } from "react-router-dom";
+import {  useLoaderData,  useNavigate } from "react-router-dom";
 import ReactStarsRating from "react-awesome-stars-rating";
+import { useContext } from "react";
+import { AuthContext } from "../../AuthProvider/AuthProvider";
 
 const ProductDetailsPage = () => {
+  const navigate = useNavigate();
+
+  
+  // Receiving URL for go back to Category from product details view
+  const { backURL,setBackURL } = useContext(AuthContext);
+  
+  setBackURL(backURL ?? '/');
+  console.log(backURL);
+
   const data = useLoaderData();
   const { _id, name, price, brand, rating, image } = data || {};
 
-const addToCart = (id) => {
+  const addToCart = (id) => {
     console.log(id);
-}
+  };
 
+  const handleGoBackToCategory = () => {
+
+    navigate(`${backURL}`);
+   
+  }
 
   return (
     <div className="w-full  flex  justify-center items-center py-20 bg-slider-2 bg-cover bg-center">
@@ -33,11 +49,31 @@ const addToCart = (id) => {
               />
             </h4>
           </div>
-          <hr  className="border"/>
+          <hr className="border" />
           <p className="text-base md:text-lg font-medium text-justify ">
-           Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio tenetur repudiandae quod beatae dignissimos blanditiis quaerat laborum facilis! Officiis ad qui quam esse voluptate temporibus expedita adipisci at earum. Iure nam rerum facere provident placeat corporis labore, nihil quia tenetur veniam illo animi reprehenderit eum facilis magni sit sint culpa.
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio
+            tenetur repudiandae quod beatae dignissimos blanditiis quaerat
+            laborum facilis! Officiis ad qui quam esse voluptate temporibus
+            expedita adipisci at earum. Iure nam rerum facere provident placeat
+            corporis labore, nihil quia tenetur veniam illo animi reprehenderit
+            eum facilis magni sit sint culpa.
           </p>
-          <button onClick={()=>addToCart(_id)} className="btn bg-cyan-500 border-white text-white font-semibold text-lg md:text-xl">Add To Cart</button>
+
+          <div className="flex justify-between">
+            <button
+              onClick={() => addToCart(_id)}
+              className="btn bg-cyan-500 border-white text-white font-semibold text-lg md:text-xl"
+            >
+              Add To Cart
+            </button>
+
+            <button
+              onClick={handleGoBackToCategory}
+              className="btn bg-cyan-500 border-white text-white font-semibold text-lg md:text-xl"
+            >
+              Go Back
+            </button>
+          </div>
         </div>
       </div>
     </div>

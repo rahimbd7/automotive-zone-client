@@ -1,12 +1,22 @@
-import {  NavLink, useParams } from "react-router-dom";
+import {  NavLink,  useLocation,  useParams } from "react-router-dom";
 import Advertisement from "./Advertisement";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import './CategoryDetails.css';
 import ProductDisplayCard from "./ProductDisplayCard";
+import { AuthContext } from "../AuthProvider/AuthProvider";
 
 const CategoryDetails = () => {
+  
   const { name } = useParams();
+  const categoryLocation = useLocation();
+  
+  // Setting up current URL of Rendered Category wise Items in AuthContext
+  const {setBackURL} = useContext(AuthContext);
+  setBackURL(categoryLocation.pathname ?? '/');
+
+  
+
   const [products, setProducts] = useState(null);
   const [categories,setCategories] = useState(null)
 
@@ -21,7 +31,6 @@ const CategoryDetails = () => {
       // Fetching categories data
       const allCategories = await axios.get(`http://localhost:3000/categories/`);
       const categories = await allCategories.data;
-      console.log(categories);
  
       setProducts(products)
       setCategories(categories)

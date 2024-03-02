@@ -1,6 +1,6 @@
 
 
-import { Link,  } from "react-router-dom";
+import { Link, useLocation, useNavigate,  } from "react-router-dom";
 
 import { FaGithub } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
@@ -10,7 +10,8 @@ import { useContext, useEffect } from "react";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
 
 const LoginPage = () => {
-
+  const location = useLocation();
+  const navigate = useNavigate();
   const {login, googleLogin, githubLogin} = useContext(AuthContext);
 
   useEffect(() => {
@@ -27,19 +28,29 @@ const LoginPage = () => {
     login(email,password)
     .then(res=>{
       console.log('logged succesfully ',res.user);
+      setTimeout(() => {
+        navigate(location?.state ? location.state : "/");
+      }, 1000);
     })
     .catch(err=>console.log(err));
   }
 
   const handleGoogleLogin = () => {
     googleLogin()
-    .then(res=>console.log('loggedin ',res.user))
+    .then(res=>{console.log('loggedin ',res.user);
+    setTimeout(() => {
+      navigate(location?.state ? location.state : "/");
+    }, 1000);})
     .catch(err=>console.log(err))
   };
 
   const handleGithubLogin = () => {
     githubLogin()
-    .then(res=>console.log('github logged',res.user))
+    .then((res)=>{
+      console.log('github logged in ',res.user);
+      setTimeout(() => {
+      navigate(location?.state ? location.state : "/");
+    }, 1000);})
     .then(err=>console.log(err))
   };
   
