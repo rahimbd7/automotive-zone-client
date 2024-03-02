@@ -5,6 +5,7 @@ import axios from "axios";
 import './CategoryDetails.css';
 import ProductDisplayCard from "./ProductDisplayCard";
 import { AuthContext } from "../AuthProvider/AuthProvider";
+import { GiSteeringWheel } from "react-icons/gi";
 
 const CategoryDetails = () => {
   
@@ -32,8 +33,8 @@ const CategoryDetails = () => {
       const allCategories = await axios.get(`http://localhost:3000/categories/`);
       const categories = await allCategories.data;
  
-      setProducts(products)
-      setCategories(categories)
+      setProducts(products);
+      setCategories(categories);
     } catch (error) {
       console.log(error);
     }
@@ -41,7 +42,8 @@ const CategoryDetails = () => {
 
   useEffect(()=>{
     getCategoryProducts()
-  },[name])
+  },[name]);
+
 
   return (
     <div className="w-full pb-5 bg-slider-3 bg-cover bg-center ">
@@ -60,8 +62,17 @@ const CategoryDetails = () => {
             </ul>
         </div>
         {/* Products Carts */}
-        <div className="grid grid-cols-1 md:grid-cols-2  gap-x-5 gap-y-5 ">
-              {products?.map((items)=><ProductDisplayCard key={items?._id} products={items}></ProductDisplayCard>)}
+
+        <div className={`grid grid-cols-1 md:grid-cols-2  gap-x-5 gap-y-5 ${products?.length==0 ? 'md:grid-cols-1 ': ''} `}>
+          {
+           
+            products?.length!=0 ? (products?.map((items)=><ProductDisplayCard key={items?._id} products={items}></ProductDisplayCard>)) : (<div className="border  flex flex-col justify-center items-center p-5 md:p-10 " >
+              <p><GiSteeringWheel  className="text-9xl   text-[#00A4EF]"/></p>
+              <h1 className="pt-5 text-4xl font-bold text-[#00A4EF]"><span>Sorry! The BRAND</span> <br /> is not available now</h1>
+            </div>)
+
+          }
+          
         </div>
       </div>
     </div>

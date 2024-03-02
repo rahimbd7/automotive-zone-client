@@ -1,30 +1,43 @@
-import {  useLoaderData,  useNavigate } from "react-router-dom";
+import { useLoaderData, useNavigate } from "react-router-dom";
 import ReactStarsRating from "react-awesome-stars-rating";
 import { useContext } from "react";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
+import axios from "axios";
 
 const ProductDetailsPage = () => {
   const navigate = useNavigate();
+  const { user } = useContext(AuthContext);
+  const { uid } = user;
 
-  
   // Receiving URL for go back to Category from product details view
-  const { backURL,setBackURL } = useContext(AuthContext);
-  
-  setBackURL(backURL ?? '/');
+  const { backURL, setBackURL } = useContext(AuthContext);
+
+  setBackURL(backURL ?? "/");
   console.log(backURL);
 
   const data = useLoaderData();
   const { _id, name, price, brand, rating, image } = data || {};
 
-  const addToCart = (id) => {
-    console.log(id);
+  //Add Product to cart
+  const addToCart = async () => {
+    const cartItem = { uid, name, price, brand, rating, image };
+    try {
+      const result = await axios.post('http://localhost:3000/carts/add',cartItem,{
+        headers:{
+          'Content-Type':'application/json'
+        }
+      });
+      const data = await result.data;
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+    console.log(cartItem);
   };
 
   const handleGoBackToCategory = () => {
-
     navigate(`${backURL}`);
-   
-  }
+  };
 
   return (
     <div className="w-full  flex  justify-center items-center py-20 bg-slider-2 bg-cover bg-center">
