@@ -62,7 +62,7 @@ const Navbar = () => {
       <li>
         {user && (
           <NavLink
-            to="/myCart"
+            to={`/myCart/${user?.uid}`}
             className={({ isActive, isPending }) =>
               isPending ? "pending" : isActive ? "menu_active" : ""
             }

@@ -8,6 +8,7 @@ import ProductUpdatePage from "../Pages/Products/ProductUpdatePage";
 import RegisterPage from "../Pages/Register/RegisterPage";
 import LoginPage from "../Pages/Login/LoginPage";
 import PrivateRoute from "../PrivateRoute/PrivateRoute";
+import MyCartsPage from "../Pages/MyCarts/MyCartsPage";
 
 
 
@@ -45,6 +46,11 @@ const routers = createBrowserRouter([
                 path:'/products/update/:id',
                 element:<PrivateRoute><ProductUpdatePage></ProductUpdatePage></PrivateRoute>,
                 loader:({params})=>fetch(`http://localhost:3000/products/details/${params.id}`)
+            },
+            {
+                path:'/myCart/:uid',
+                element:<PrivateRoute><MyCartsPage></MyCartsPage></PrivateRoute>,
+                loader:({params})=>fetch(`http://localhost:3000/carts/${params.uid}`)
             }
         
         ]
