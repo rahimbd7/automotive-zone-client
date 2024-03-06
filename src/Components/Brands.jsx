@@ -1,11 +1,14 @@
+
 import { Link } from "react-router-dom";
 import { PropTypes } from 'prop-types';
+import { useEffect } from "react";
 
 const Brands = ({ category }) => {
     const {_id,name,image} = category;
+
   return (
     <div className="flex items-center justify-center">
-   <div className="card card-compact w-96 bg-base-100 shadow-xl">
+   <div data-aos= 'flip-left' className="card card-compact w-80 md:w-96 bg-base-100 shadow-xl rounded-md">
   <figure><img src={image}  className="w-[150px] mt-5 h-[150px] rounded-lg"/></figure>
   <div className=" flex flex-col md:flex-row  justify-center items-center py-5 gap-5 md:gap-1 lg:gap-5">
   <div>

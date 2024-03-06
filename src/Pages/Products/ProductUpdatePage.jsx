@@ -91,6 +91,11 @@ const ProductUpdatePage = () => {
             });
             setTimeout(()=>navigate(`${backURL}`),2000);
           }else{
+            Swal.fire({
+              title: "Updated!",
+              text: "Product info has updated without any change.",
+              icon: "success",
+            });
             setTimeout(()=>navigate(`${backURL}`),1000);
           }
         } catch (err) {

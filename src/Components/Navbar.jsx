@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import { useContext } from "react";
 import { AuthContext } from "./../AuthProvider/AuthProvider";
+import logo from '../assets/logo.svg'
 
 const Navbar = () => {
   const location = useLocation();
@@ -81,9 +82,9 @@ const Navbar = () => {
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-5 w-5"
-              fill="none"
+              fill="#00A4EF"
               viewBox="0 0 24 24"
-              stroke="currentColor"
+              stroke="#00A4EF"
             >
               <path
                 strokeLinecap="round"
@@ -100,7 +101,12 @@ const Navbar = () => {
             {menu_items}
           </ul>
         </div>
-        <a className="btn btn-ghost text-xl">daisyUI</a>
+        <a className="hidden md:block  text-2xl font-bold text-[#00A4EF]">
+          <img src={logo} alt="" className="inline-block mr-5" />
+          Automotive Zone</a>
+        <a className=" md:hidden  text-xl text-[#00A4EF]">
+        <img src={logo} alt="" className="inline-block mr-5" />
+          AZ</a>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className=" text-gray-700 font-semibold menu menu-horizontal px-1">
@@ -119,7 +125,7 @@ const Navbar = () => {
 
             <a
               onClick={handleLogout}
-              className="btn btn-sm bg-primary_bg outline-none border-none ml-2 rounded-sm text-white"
+              className="btn btn-sm bg-[#00A4EF] outline-none border-none ml-2 rounded-sm text-white"
             >
               Logout
             </a>
@@ -127,7 +133,7 @@ const Navbar = () => {
         ) : (
           <>
             <Link to="/login">
-              <button className="btn btn-sm bg-primary_bg outline-none border-none text-white">
+              <button className="btn  btn-sm bg-[#00A4EF] outline-none border-none text-white">
                 Login
               </button>
             </Link>

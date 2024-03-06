@@ -2,6 +2,10 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
+import AOS from "aos";
+import "aos/dist/aos.css"; 
+
+
 
 const AddProductPage = () => {
   const {loading} = useContext(AuthContext);
@@ -20,6 +24,7 @@ const AddProductPage = () => {
   };
   useEffect(() => {
     getCategories();
+    AOS.init();
   }, []);
 
   // console.log(categories)
@@ -78,7 +83,7 @@ const AddProductPage = () => {
 
   return (
     <div className="w-full py-[10%] flex justify-center bg-slider-3 bg-cover  ">
-      <div className=" md:w-2/3 lg:w-1/3 bg-[#00A4EF] rounded-lg  opacity-80 p-5 flex justify-center">
+      <div data-aos='flip-right' className=" md:w-2/3 lg:w-1/3 bg-[#00A4EF] rounded-lg  opacity-80 p-3 md:p-5 flex justify-center">
         <div className="text-white  py-5">
           <form onSubmit={addProduct} className="space-y-6 w-96">
           

@@ -1,13 +1,20 @@
 import { useLoaderData, useNavigate } from "react-router-dom";
 import ReactStarsRating from "react-awesome-stars-rating";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { AuthContext } from "../../AuthProvider/AuthProvider";
 import axios from "axios";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import Swal from "sweetalert2";
 
 const ProductDetailsPage = () => {
   const navigate = useNavigate();
   const { user } = useContext(AuthContext);
   const { uid } = user;
+
+  useEffect(()=>{
+    AOS.init();
+  },[])
 
   // Receiving URL for go back to Category from product details view
   const { backURL, setBackURL } = useContext(AuthContext);
@@ -16,7 +23,7 @@ const ProductDetailsPage = () => {
   console.log(backURL);
 
   const data = useLoaderData();
-  const { _id, name, price, brand, rating, image } = data || {};
+  const { _id, name, price, brand, rating, image, description } = data || {};
 
   //Add Product to cart
   const addToCart = async () => {
@@ -29,6 +36,13 @@ const ProductDetailsPage = () => {
       });
       const data = await result.data;
       console.log(data);
+      if(data.insertedId){
+        Swal.fire({
+          title: "Added to Cart",
+          text: "Thanks for Purchase",
+          icon: "success",
+        });
+      }
     } catch (error) {
       console.log(error);
     }
@@ -41,7 +55,7 @@ const ProductDetailsPage = () => {
 
   return (
     <div className="w-full  flex  justify-center items-center py-20 bg-slider-2 bg-cover bg-center">
-      <div className="w-5/6 md:w-2/3 bg-[#00A4EF] text-white opacity-90  rounded-md p-5 md:p-10 flex flex-col md:flex-col lg:flex-row gap-5 items-center">
+      <div data-aos='zoom-out' className="w-5/6 md:w-2/3 bg-[#00A4EF] text-white opacity-90  rounded-md p-5 md:p-10 flex flex-col md:flex-col lg:flex-row gap-5 items-center">
         <div className="lg:w-2/3">
           <img src={image} alt="" className="w-[400px] h-[400px] rounded-md" />
         </div>
@@ -64,12 +78,7 @@ const ProductDetailsPage = () => {
           </div>
           <hr className="border" />
           <p className="text-base md:text-lg font-medium text-justify ">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio
-            tenetur repudiandae quod beatae dignissimos blanditiis quaerat
-            laborum facilis! Officiis ad qui quam esse voluptate temporibus
-            expedita adipisci at earum. Iure nam rerum facere provident placeat
-            corporis labore, nihil quia tenetur veniam illo animi reprehenderit
-            eum facilis magni sit sint culpa.
+            {description}
           </p>
 
           <div className="flex justify-between">

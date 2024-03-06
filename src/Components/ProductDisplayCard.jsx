@@ -5,7 +5,7 @@ const ProductDisplayCard = ({ products }) => {
   const { _id, name, image, brand, price, rating } = products;
   return (
     <div>
-      <div className="card border border-[#00A4EF] card-compact w-96 md:w-[360px] lg:w-96 bg-base-100 shadow-xl rounded-md space-y-5">
+      <div data-aos='flip-left' className="card border border-[#00A4EF] card-compact w-96 md:w-[360px] lg:w-96 bg-base-100 shadow-xl rounded-md space-y-5">
         <figure>
           <img src={image} alt="Shoes" className="w-full h-[200px]" />
         </figure>

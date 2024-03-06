@@ -9,6 +9,7 @@ import RegisterPage from "../Pages/Register/RegisterPage";
 import LoginPage from "../Pages/Login/LoginPage";
 import PrivateRoute from "../PrivateRoute/PrivateRoute";
 import MyCartsPage from "../Pages/MyCarts/MyCartsPage";
+import ErrorPage from "../Pages/Errors/ErrorPage";
 
 
 
@@ -16,6 +17,7 @@ const routers = createBrowserRouter([
     {
         path: "/",
         element:<MainLayout></MainLayout>,
+        errorElement:<ErrorPage></ErrorPage>,
         children:[
             {
                 path:"/",

@@ -1,16 +1,24 @@
 import ReactStarsRating from "react-awesome-stars-rating";
 import PropTypes from "prop-types";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import { useEffect } from "react";
 
 const Cart = ({ cartData, handleCartsToBeDisplay }) => {
   const {_id, brand, name,price, image, rating } = cartData || {};
 
-
+// Remove cart from order
   const handleRemoveCart = (id) => {
     handleCartsToBeDisplay(id);
   }
+  useEffect(()=>{
+    AOS.init();
+  },[]);
+
+
   return (
     <div>
-      <div className="card border border-[#00A4EF] card-compact w-96 md:w-[360px] lg:w-96 bg-base-100 shadow-xl rounded-md space-y-5">
+      <div data-aos = 'flip-left' className="overflow-hidden card border border-[#00A4EF] card-compact w-96 md:w-[360px] lg:w-96 bg-base-100 shadow-xl rounded-md space-y-5">
         <figure>
           <img src={image} alt="Shoes" className="w-full h-[200px]" />
         </figure>

@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDI2ebmSdPxBGsPoOyKFN2q-ShtcW0_7EE",
-  authDomain: "automotive-zone-415211.firebaseapp.com",
-  projectId: "automotive-zone-415211",
-  storageBucket: "automotive-zone-415211.appspot.com",
-  messagingSenderId: "778191373224",
-  appId: "1:778191373224:web:fbff914f396a0c930c539d"
+  apiKey:import.meta.env.VITE_APIKEY,
+  authDomain:import.meta.env.VITE_AUTHDOMAIN,
+  projectId:import.meta.env.VITE_PROJECTID,
+  storageBucket:import.meta.env.VITE_STORAGEBUCKET,
+  messagingSenderId:import.meta.env.VITE_MESSAGINGSENDERID,
+  appId:import.meta.env.VITE_APPID,
 };
 
 // Initialize Firebase
