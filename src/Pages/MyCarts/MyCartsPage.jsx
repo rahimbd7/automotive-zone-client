@@ -9,7 +9,7 @@ const MyCartsPage = () => {
   const [cartsData, setCartsData] = useState(data);
 
   const handleCartsToBeDisplay = async (id) => {
-    const url = `http://localhost:3000/carts/delete/${id}`;
+    const url = `https://automotive-zone-backend.vercel.app/carts/delete/${id}`;
 
     Swal.fire({
       title: "Are you sure?",
@@ -79,7 +79,7 @@ const MyCartsPage = () => {
           <h2 className="text-2xl md:text-5xl font-bold text-[#00A4EF] text-center py-20 px-2">
             For Purchasing. <br /> Please visit the category section from{" "}
             <Link to="/">
-              <span className="text-white">Home page</span>
+              Home page
             </Link>
           </h2>
         </div>

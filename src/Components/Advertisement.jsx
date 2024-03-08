@@ -1,7 +1,7 @@
 import Marquee from "react-fast-marquee";
 import PropTypes from "prop-types";
 import demoImage from '../assets/demo.gif';
-
+import logo from '../assets/logo.svg';
 const Advertisement = ({ products }) => {
     console.log(products);
   return (
@@ -28,12 +28,16 @@ const Advertisement = ({ products }) => {
             products?.length!==0 ? <div>
             <Marquee>
               {products?.map((items) => (
-                <div key={items?._id}>
+                <div key={items?._id} className="relative">
                   <img
                     src={items?.image}
                     alt=""
                     className="w-[300px] h-[300px] p-5  mr-20"
                   />
+                  <div className="absolute bottom-0 right-10  rounded-full bg-gray-100 text-black font-bold  p-5 text-center">
+                    <img src={logo} alt="" className="mx-auto" />
+                    Hot Deal
+                    </div>
                 </div>
               ))}
             </Marquee>

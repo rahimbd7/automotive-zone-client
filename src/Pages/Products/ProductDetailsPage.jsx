@@ -29,7 +29,7 @@ const ProductDetailsPage = () => {
   const addToCart = async () => {
     const cartItem = { uid, name, price, brand, rating, image };
     try {
-      const result = await axios.post('http://localhost:3000/carts/add',cartItem,{
+      const result = await axios.post('https://automotive-zone-backend.vercel.app/carts/add',cartItem,{
         headers:{
           'Content-Type':'application/json'
         }

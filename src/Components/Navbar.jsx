@@ -1,10 +1,13 @@
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { AuthContext } from "./../AuthProvider/AuthProvider";
-import logo from '../assets/logo.svg'
+import logo from '../assets/logo.svg';
+import { BsMoonStars } from "react-icons/bs";
+
 
 const Navbar = () => {
+  const [theme,setTheme] = useState('dark');
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useContext(AuthContext);
@@ -16,6 +19,12 @@ const Navbar = () => {
       .catch((err) => console.log(err));
   };
 
+const handleChangeTheme = () => {
+  document.documentElement.classList.toggle('dark'); 
+  setTheme(theme=='dark' ? 'Light' : 'dark');  
+  console.log(theme);
+}
+  
   const menu_items = (
     <>
       <li>
@@ -72,10 +81,16 @@ const Navbar = () => {
           </NavLink>
         )}
       </li>
+      <li>
+      {
+          location?.pathname === '/' ? (<button onClick={()=>handleChangeTheme()} className="btn btn-sm bg-slate-800 text-white border-none">
+          <BsMoonStars /> {theme} </button>):''
+        }
+      </li>
     </>
   );
   return (
-    <div className={`navbar  ${location.pathname === "/" && "absolute z-10"}`}>
+    <div className={`navbar sticky top-0 dark:bg-slate-800 dark:text-white  bg-base-100 z-10`}>
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -96,10 +111,11 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex={0}
-            className=" menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
+            className="dark:text-black menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
           >
             {menu_items}
           </ul>
+          
         </div>
         <a className="hidden md:block  text-2xl font-bold text-[#00A4EF]">
           <img src={logo} alt="" className="inline-block mr-5" />
@@ -112,6 +128,8 @@ const Navbar = () => {
         <ul className=" text-gray-700 font-semibold menu menu-horizontal px-1">
           {menu_items}
         </ul>
+        
+       
       </div>
       <div className="navbar-end">
       {user ? (

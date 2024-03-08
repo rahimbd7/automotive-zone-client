@@ -23,7 +23,7 @@ const ProductUpdatePage = () => {
   //   For fetching the category data dynamically
   const getCategories = async () => {
     try {
-      const result = await axios.get("http://localhost:3000/categories");
+      const result = await axios.get("https://automotive-zone-backend.vercel.app/categories");
       const data = await result.data;
       setCategories(data);
     } catch (error) {
@@ -74,7 +74,7 @@ const ProductUpdatePage = () => {
       if (result.isConfirmed) {
         try {
           const result = await axios.put(
-            `http://localhost:3000/products/update/${_id}`,
+            `https://automotive-zone-backend.vercel.app/products/update/${_id}`,
             products,
             {
               headers: {
@@ -110,7 +110,7 @@ const ProductUpdatePage = () => {
 
   return (
     <div className="w-full py-[10%] flex justify-center bg-slider-4 bg-cover  ">
-      <div className=" md:w-2/3 lg:w-1/3 bg-[#00A4EF] rounded-lg  opacity-80 p-5 flex justify-center">
+      <div className=" md:w-2/3 lg:w-1/3 bg-[#00A4EF] rounded-lg  opacity-80 p-3 md:p-5 flex justify-center">
         <div className="text-white  py-5">
           <form onSubmit={updateProduct} className="space-y-6 w-96">
             <div className="flex justify-between ">
@@ -121,10 +121,10 @@ const ProductUpdatePage = () => {
                 Product Name
               </label>
               <input
-                type="text"
+                type="text" 
                 placeholder="Product Name"
                 defaultValue={name}
-                className="text-center w-full outline-none border-b-2 rounded-sm"
+                className="text-black text-center w-full outline-none border-b-2 rounded-sm"
                 name="product_name"
                 required
               />
@@ -141,7 +141,7 @@ const ProductUpdatePage = () => {
                 type="number"
                 placeholder=" $Product Price"
                 defaultValue={price}
-                className="text-center w-full outline-none border-b-2 rounded-sm"
+                className="text-black text-center w-full outline-none border-b-2 rounded-sm"
                 name="product_price"
                 required
               />
@@ -158,11 +158,11 @@ const ProductUpdatePage = () => {
                 name="brand"
                 id="brand"
                 required
-                className="w-full text-center outline-none border-b-2 rounded-sm"
+                className="text-black w-full text-center outline-none border-b-2 rounded-sm"
               >
                 {/* Brands are fetched dynamically */}
 
-                <option defaultValue={brand}>{brand}</option>
+                <option  defaultValue={brand}>{brand}</option>
                 {brandOptions?.map((item) => (
                   <option key={item?._id} value={item?.name}>
                     {item?.name}
@@ -184,7 +184,7 @@ const ProductUpdatePage = () => {
                 min={1}
                 max={5}
                 placeholder="Product Rating out of 5"
-                className="text-center w-full outline-none border-b-2 rounded-sm"
+                className="text-black text-center w-full outline-none border-b-2 rounded-sm"
                 name="product_rating"
                 required
               />
@@ -201,7 +201,7 @@ const ProductUpdatePage = () => {
                 type="text"
                 defaultValue={image}
                 placeholder="Ex: https://your_image.png/jpg/jpeg"
-                className="text-center w-full outline-none border-b-2 rounded-sm"
+                className="text-black text-center w-full outline-none border-b-2 rounded-sm"
                 name="product_image"
                 required
               />
@@ -215,7 +215,7 @@ const ProductUpdatePage = () => {
                 cols="35"
                 rows="10"
                 defaultValue={description}
-                className=" w-full outline-none border-b-2 rounded-sm"
+                className="text-black w-full outline-none border-b-2 rounded-sm"
                 required
                 placeholder="PRODUCT DESCRIPTION IS HERE ..."
               ></textarea>

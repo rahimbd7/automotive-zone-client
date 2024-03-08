@@ -15,7 +15,7 @@ const AddProductPage = () => {
   //   For fetching the category data dynamically
   const getCategories = async () => {
     try {
-      const result = await axios.get("http://localhost:3000/categories");
+      const result = await axios.get("https://automotive-zone-backend.vercel.app/categories");
       const data = await result.data;
       setCategories(data);
     } catch (error) {
@@ -54,7 +54,7 @@ const AddProductPage = () => {
 
 
     try {
-        const result = await axios.post('http://localhost:3000/products/add',products,{
+        const result = await axios.post('https://automotive-zone-backend.vercel.app/products/add',products,{
             headers:{
                 'Content-Type': 'application/json'
             }

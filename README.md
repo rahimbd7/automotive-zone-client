@@ -3,7 +3,7 @@
 Welcome to Automotive Zone, the Automotive Product Management System frontend! This repository contains the frontend code for managing automotive brands, products (cars), and carts.
 
 ## Live Link
-##  [Automotive Zone Live Link](https://your-frontend-url)
+##  [Automotive Zone Live Link](https://automotive-zone-415211.web.app/)
 
 ![Automotive Zone](https://i.ibb.co/G9hY8JN/screencapture-localhost-5173-2024-03-06-15-55-41.jpg)
 
@@ -18,6 +18,7 @@ Welcome to Automotive Zone, the Automotive Product Management System frontend! T
 - View product details
 - Delete items from the my cart
 - Secure private routes for authenticated users
+- Dark Theme Only for Home page
 - 404 page to handle unknown route
 
 

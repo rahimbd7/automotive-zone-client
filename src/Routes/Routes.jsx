@@ -42,17 +42,17 @@ const routers = createBrowserRouter([
             {
                 path:'/products/details/:id',
                 element:<PrivateRoute><ProductDetailsPage></ProductDetailsPage></PrivateRoute>,
-                loader:({params})=>fetch(`http://localhost:3000/products/details/${params.id}`)
+                loader:({params})=>fetch(`https://automotive-zone-backend.vercel.app/products/details/${params.id}`)
             },
             {
                 path:'/products/update/:id',
                 element:<PrivateRoute><ProductUpdatePage></ProductUpdatePage></PrivateRoute>,
-                loader:({params})=>fetch(`http://localhost:3000/products/details/${params.id}`)
+                loader:({params})=>fetch(`https://automotive-zone-backend.vercel.app/products/details/${params.id}`)
             },
             {
                 path:'/myCart/:uid',
                 element:<PrivateRoute><MyCartsPage></MyCartsPage></PrivateRoute>,
-                loader:({params})=>fetch(`http://localhost:3000/carts/${params.uid}`)
+                loader:({params})=>fetch(`https://automotive-zone-backend.vercel.app/carts/${params.uid}`)
             }
         
         ]

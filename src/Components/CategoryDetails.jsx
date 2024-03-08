@@ -26,13 +26,13 @@ const CategoryDetails = () => {
   const getCategoryProducts = async () => {
     try {
       const result = await axios.get(
-        `http://localhost:3000/categories/${name}`
+        `https://automotive-zone-backend.vercel.app/categories/${name}`
       );
       const products = await result.data;
 
 
       // Fetching categories data
-      const allCategories = await axios.get(`http://localhost:3000/categories/`);
+      const allCategories = await axios.get(`https://automotive-zone-backend.vercel.app/categories/`);
       const categories = await allCategories.data;
  
       setProducts(products);

@@ -15,11 +15,11 @@ const ContactUs = () => {
       <div className="absolute top-0 left-0 w-full h-screen bg-black opacity-40"></div>
 
       <div className="absolute top-0 left-0 w-full h-screen text-white flex justify-center ">
-        <div className="">
-          <h1 data-aos='zoom-in' className="py-2 md:py-10 lg:py-3 text-center text-3xl md:text-5xl lg:text-7xl text-[#00A4EF]">
+        <div className="mt-5 lg:mt-10">
+          <h1 data-aos='zoom-in' className="dark:text-white py-10 md:py-10 lg:py-10 text-center text-3xl md:text-5xl lg:text-7xl text-[#00A4EF]">
             Contact Us
           </h1>
-          <div data-aos='zoom-out' className=" p-2 md:p-5 lg:p-10  bg-[#00A4EF]  opacity-80 rounded-md  flex flex-col md:flex-row lg:flex-row justify-center  items-center md:gap-5 lg:gap-10  ">
+          <div data-aos='zoom-out' className="dark:bg-slate-800 dark:text-white p-2 md:p-5 lg:p-10  bg-[#00A4EF]  opacity-80 rounded-md  flex flex-col md:flex-row lg:flex-row justify-center  items-center md:gap-5 lg:gap-10  ">
 
 
             <div className="w-2/3 border  mb-2 px-2 py-2 rounded-lg ">

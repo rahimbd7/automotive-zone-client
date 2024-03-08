@@ -2,8 +2,8 @@ import logo from '../assets/footerLogo.svg'
 
 const Footer = () => {
     return (
-         <div>
-        <footer className="footer footer-center p-20 bg-[#00A4EF] text-white">
+         <div className=''>
+        <footer className="dark:bg-slate-800 dark:text-white footer footer-center p-20 bg-[#00A4EF] text-white">
           <aside className='space-y-5'>
             <img src={logo} alt="" className="w-1/3 md:w-1/6 " />
             <p className="font-bold text-xl md:text-3xl">

@@ -2,12 +2,12 @@
 
 const AboutUs = () => {
   return (
-    <div>
-      <div className="bg-center bg-cover w-full bg-slider-4 bg-fixed  flex flex-col justify-center items-center opacity-80 py-10 lg:py-32">
-        <h1 data-aos='zoom-in' className="text-3xl md:text-5xl lg:text-7xl text-[#00A4EF] py-10 ">
+    <div className="overflow-hidden">
+      <div className="  bg-center bg-cover w-full bg-slider-4 bg-fixed  flex flex-col justify-center items-center opacity-90 py-10 lg:py-32">
+        <h1 data-aos='flip-right' className="text-3xl md:text-5xl lg:text-7xl text-[#00A4EF] py-10 dark:text-white">
           About Us
         </h1>
-        <div data-aos='zoom-out' className="flex  gap-6 flex-col md:flex-row w-5/6 lg:w-2/3  bg-[#00A4EF] px-5 lg:px-10 py-5 mb-10 opacity-80 rounded-md">
+        <div data-aos='flip-left' className="flex  gap-6 flex-col md:flex-row w-5/6 lg:w-2/3 dark:bg-slate-800 dark:text-white  bg-[#00A4EF] px-5 lg:px-10 py-5 mb-10 opacity-80 rounded-md">
           {/* About section contents */}
           <div className="text-justify text-white flex items-center text-sm md:text-base lg:text-xl">
             At Automotive Zone, we are your go-to destination for all things
