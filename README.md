@@ -5,7 +5,7 @@ Welcome to Automotive Zone, the Automotive Product Management System frontend! T
 ## Live Link
 ##  [Automotive Zone Live Link](https://automotive-zone-415211.web.app/)
 
-![Automotive Zone](https://i.ibb.co/G9hY8JN/screencapture-localhost-5173-2024-03-06-15-55-41.jpg)
+![ Image of Automotive Zone ](https://i.ibb.co/G9hY8JN/screencapture-localhost-5173-2024-03-06-15-55-41.jpg)
 
 
 ## Features
